@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: give-employee-portal
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 2 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /login
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: give-employee-postgres
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+databases:
+  - name: give-employee-postgres
+    databaseName: give_employee
+    user: give_admin

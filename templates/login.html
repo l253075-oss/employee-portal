@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}Sign in | GIVE{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="auth-heading"><p class="eyebrow">GIVE</p><h1>Employee Management System</h1><p>Secure sign-in for administration and staff self-service.</p></div>
+  <form method="post" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Admin username or Employee Card ID<input name="identifier" autocomplete="username" required autofocus placeholder="admin or HO-001"></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+  </form>
+  <p class="hint">For a new import, the administrator must set each employee's password before employee login is enabled.</p>
+</section>
+{% endblock %}

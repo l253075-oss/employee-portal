@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Import database | GIVE{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">ONE-TIME MIGRATION</p><h1>Import legacy SQLite database</h1><p>Import the existing desktop application's employee, attendance and payroll data into the central online database.</p></div></header>
+<section class="card narrow"><h2>Before importing</h2><ul><li>Use the original <code>employee_database.db</code> file.</li><li>This importer skips records that already exist, so a second upload does not duplicate Card IDs or monthly payroll rows.</li><li>Legacy plaintext/default passwords are deliberately not imported. Assign secure staff portal passwords after import.</li></ul><form method="post" enctype="multipart/form-data" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Legacy .db file<input name="database_file" type="file" accept=".db" required></label><button class="btn primary">Import database</button></form></section>
+{% endblock %}

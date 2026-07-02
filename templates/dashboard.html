@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}Dashboard | GIVE{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">ADMINISTRATION</p><h1>Dashboard</h1><p>Central overview of staff, attendance and payroll.</p></div><a class="btn primary" href="{{ url_for('employee_new') }}">+ Add employee</a></header>
+<section class="metrics">
+  <article><span>Total employees</span><strong>{{ employee_count }}</strong></article>
+  <article><span>Active employees</span><strong>{{ active_count }}</strong></article>
+  <article><span>Attendance today</span><strong>{{ attendance_today }}</strong></article>
+  <article><span>Pending payroll rows</span><strong>{{ pending_payroll }}</strong></article>
+</section>
+<section class="two-column cards">
+  <article class="card"><h2>First setup</h2><ol><li>Set a strong deployment <code>ADMIN_PASSWORD</code>.</li><li>Use <strong>Import DB</strong> once to migrate the existing SQLite file.</li><li>Review employee data, then assign secure employee passwords in Edit employee.</li></ol></article>
+  <article class="card"><h2>Operational flow</h2><ol><li>Admin records or verifies attendance.</li><li>Generate monthly payroll only after attendance is available.</li><li>Mark payroll paid and export a CSV for accounts.</li></ol></article>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}{{ 'Edit' if employee else 'Add' }} employee | GIVE{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">HR RECORD</p><h1>{{ 'Edit employee' if employee else 'Add employee' }}</h1><p>{{ 'Card ID cannot be changed after creation.' if employee else 'Create the employee profile before enabling staff access.' }}</p></div><a class="btn ghost" href="{{ url_for('employees') }}">Back</a></header>
+<form method="post" class="card form-grid">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for field, label, required in fields %}
+    <label class="{% if field in ['residential_address','permanent_address','remarks'] %}span-2{% endif %}">{{ label }}{% if required %} <em>*</em>{% endif %}
+    {% if field == 'employment_status' %}<select name="{{ field }}"><option value="Active" {% if employee and employee.employment_status == 'Active' %}selected{% endif %}>Active</option><option value="Probation" {% if employee and employee.employment_status == 'Probation' %}selected{% endif %}>Probation</option><option value="Resigned" {% if employee and employee.employment_status == 'Resigned' %}selected{% endif %}>Resigned</option><option value="Terminated" {% if employee and employee.employment_status == 'Terminated' %}selected{% endif %}>Terminated</option></select>
+    {% elif field in ['residential_address','permanent_address','remarks'] %}<textarea name="{{ field }}" rows="3">{{ employee[field] if employee and employee[field] is not none else '' }}</textarea>
+    {% else %}<input name="{{ field }}" value="{{ employee[field] if employee and employee[field] is not none else '' }}" {% if employee and field == 'card_id' %}readonly{% endif %} {% if required %}required{% endif %}>{% endif %}
+    </label>
+  {% endfor %}
+  <label class="span-2">{{ 'Set / reset employee portal password' if employee else 'Employee portal password (optional)' }}<input name="new_password" type="password" minlength="10" placeholder="At least 10 characters; leave blank to keep existing password"></label>
+  <div class="form-actions span-2"><button class="btn primary">Save employee</button><a class="btn ghost" href="{{ url_for('employees') }}">Cancel</a></div>
+</form>
+{% endblock %}

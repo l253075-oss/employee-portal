@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}{{ code }} | GIVE{% endblock %}{% block content %}<section class="auth-card"><p class="eyebrow">ERROR {{ code }}</p><h1>Something went wrong</h1><p>{{ message }}</p><a class="btn primary" href="{{ url_for('index') }}">Return to portal</a></section>{% endblock %}
